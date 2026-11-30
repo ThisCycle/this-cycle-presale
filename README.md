@@ -1,23 +1,34 @@
-# This Cycle — pre-sale site
+# This Cycle — Journal ordering website
 
-Standalone GitHub Pages landing page for **preorder.thiscycleco.com**.
+GitHub Pages source for **https://preorder.thiscycleco.com/**.
 
-## Status
-- Responsive landing page, production countdown, and $49.99 retail price are implemented in `index.html`.
-- Countdown ends at midnight Central Standard Time on November 30, 2026.
-- Stripe checkout is **intentionally disabled** until identity verification, shipping terms, and payment link are ready.
-- Product specification: **120 total pages, including instructional content**. Do not describe all 120 as writable pages.
+## Pages
 
-## Photo setup
-Upload these three image files to a folder named `assets` at the repository root:
-- `assets/stacked-journals.webp` — transparent closed-journal stack (hero)
-- `assets/open-journal.webp` — transparent open journal (interior)
-- `assets/journals-table.webp` — real product scene on a wooden table
+- `/` — main journal information and Stripe ordering page
+- `/free-test/` — genuine three-page PDF journal excerpt with Formspree email form
+- `/thank-you/` — Stripe thank-you and optional sharing page
+- `/just-ordered/` — shareable "I just ordered" page
 
-The page already references those paths. Until these are uploaded, the images will not display.
+## Launch-language transition
 
-## Connecting Stripe later
-In `index.html`, find `const checkoutUrl = '';` and insert the published **Stripe Payment Link** URL. Do not add a secret key. Verify shipping collection, shipping charges, shipping estimates, tax treatment, and refund disclosures before enabling sales.
+The GitHub-hosted pages switch from pre-launch wording to evergreen ordering language automatically at **November 30, 2026, 12:00 a.m. America/Chicago (CST, UTC-06:00)**.
+
+The cutover is implemented in public, client-side JavaScript in `index.html`, `free-test/index.html`, and `thank-you/index.html`. It applies on page load and while a tab remains open. There is no scheduled GitHub workflow. The visitor's device clock controls the transition. Before midnight the original countdown and pre-order copy remain visible; after midnight, the timer is removed from view and product/fulfillment language takes over. Page titles and descriptions are evergreen now.
+
+**$24.99 is unchanged.** The Stripe Payment Link remains the same. Payment is collected at checkout. Language does not assert production completion, stock on hand, or immediate shipping.
+
+## Fulfillment
+
+November 30 is the planned start of the first production run, **not a shipping date**. Update shipping and availability information as actual production/fulfillment facts become available.
+
+## Other website
+
+The main marketing homepage at `thiscycleco.com` is hosted separately on Squarespace. This GitHub change does not modify Squarespace banners or other Squarespace content; those need their own update.
 
 ## Hosting
-GitHub Settings > Pages > Deploy from main / root. Configure custom domain `preorder.thiscycleco.com`; CNAME `preorder` pointing to `thiscycle.github.io` in DNS. Enable HTTPS after verification.
+
+GitHub Pages deploys from `main` with the custom domain in `CNAME`: `preorder.thiscycleco.com`. HTTPS/DNS is configured in GitHub Pages settings.
+
+## Analytics
+
+GA4 measurement ID `G-FQJ8WPHHRH` is retained. The Stripe link and existing event tracking are retained.

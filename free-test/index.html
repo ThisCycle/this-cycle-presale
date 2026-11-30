@@ -84,7 +84,7 @@
       </div>
     </section>
     <footer class="tc-test-bottom">
-      <p>Want a way to keep going? The full 120-page hardcover journal launches November 30.</p>
+      <p id="tc-test-footer-copy">Want a way to keep going? The full 120-page hardcover journal launches November 30.</p>
       <a href="https://preorder.thiscycleco.com/">Explore the full journal ↗</a>
     </footer>
   </main>
@@ -112,6 +112,16 @@
   <script>
     (function () {
       'use strict';
+      // Keep the landing page useful after November 30 without manual redeployment.
+      var launchCutover = Date.parse('2026-11-30T00:00:00-06:00');
+      var footerCopy = document.getElementById('tc-test-footer-copy');
+      function updateFooter() {
+        if (Date.now() >= launchCutover) {
+          footerCopy.textContent = 'Want a way to keep going? The hardcover journal is available to order.';
+        }
+      }
+      updateFooter();
+      setInterval(updateFooter, 15000);
       var overlay = document.getElementById('tc-test-overlay');
       var openButton = document.getElementById('tc-test-open');
       var closeButton = document.getElementById('tc-test-close');
