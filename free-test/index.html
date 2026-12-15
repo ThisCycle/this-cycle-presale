@@ -37,7 +37,7 @@
     .tc-test-bottom a { font-weight:700; }
     .tc-test-overlay[hidden] { display:none !important; }
     .tc-test-overlay { position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:10000;display:grid;place-items:center;padding:20px; }
-    .tc-test-modal { position:relative;background:#fff;color:var(--ink);max-width:460px;width:100%;padding:44px 34px 34px;box-shadow:0 30px 100px rgba(0,0,0,.35); }
+    .tc-test-modal { max-height:90vh;overflow:auto;position:relative;background:#fff;color:var(--ink);max-width:460px;width:100%;padding:44px 34px 34px;box-shadow:0 30px 100px rgba(0,0,0,.35); }
     .tc-test-close { border:0;background:transparent;position:absolute;right:15px;top:12px;cursor:pointer;padding:7px;font-size:25px;line-height:1;color:#666; }
     .tc-test-modal-kicker { color:#c94b2c;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;margin:0 0 11px; }
     .tc-test-modal h2 { font-size:30px;line-height:1.15;letter-spacing:-.04em;margin:0 0 12px; }
@@ -47,7 +47,7 @@
     .tc-test-submit { display:block;width:100%;border:0;background:var(--orange);color:#111;padding:17px 15px;font-size:13px;font-weight:800;letter-spacing:.06em;cursor:pointer; }
     .tc-test-submit:hover { background:#fa7958; }
     .tc-test-submit:disabled { opacity:.65;cursor:wait; }
-    .tc-test-privacy { margin:14px 0 18px;color:#777;font-size:11px;line-height:1.55; }
+    .tc-test-privacy input{width:18px;height:18px;vertical-align:middle;margin:0 5px 0 0}.tc-test-privacy { display:block;cursor:pointer;margin:14px 0 18px;color:#444;font-size:14px;line-height:1.55; }
     .tc-test-feedback { margin:14px 0 0;font-size:13px;line-height:1.5; }
     .tc-test-feedback.error { color:#aa2f26; }
     .tc-test-feedback.success { color:#285c39; }
@@ -93,16 +93,16 @@
     <div class="tc-test-modal" role="dialog" aria-modal="true" aria-labelledby="tc-test-modal-heading">
       <button type="button" id="tc-test-close" class="tc-test-close" aria-label="Close form">×</button>
       <p class="tc-test-modal-kicker">THIS [CYCLE] / FREE JOURNAL EXCERPT</p>
-      <h2 id="tc-test-modal-heading">Get your free<br>journal pages.</h2>
-      <p class="tc-test-modal-copy">Enter your email to download three real pages from This Cycle. No purchase required.</p>
+      <h2 id="tc-test-modal-heading">Try one cycle free.</h2>
+      <p class="tc-test-modal-copy">Enter your email to download the instructions, reflection page and planning page. Updates are optional.</p>
       <form id="tc-test-form" method="POST" action="https://formspree.io/f/mkjrkpka">
         <label for="tc-test-email" class="tc-test-label">Email address</label>
         <input class="tc-test-email" type="email" name="email" id="tc-test-email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
         <input type="hidden" name="source" value="this_cycle_original_pages_test">
         <input type="hidden" name="lead_magnet" value="This Cycle - original journal excerpt (3 pages)">
-        <input type="hidden" name="marketing_opt_in" value="yes">
-        <p class="tc-test-privacy">By submitting, you'll receive the free PDF and occasional This Cycle product updates and offers. Unsubscribe at any time.</p>
-        <button id="tc-test-submit" type="submit" class="tc-test-submit">GET MY FREE PAGES ↓</button>
+        
+        <label class="tc-test-privacy"><input type="checkbox" name="marketing_opt_in" value="yes"> Send me occasional This Cycle updates and offers. I can unsubscribe at any time.</label>
+        <button id="tc-test-submit" type="submit" class="tc-test-submit">DOWNLOAD 3 FREE PAGES ↓</button>
         <p id="tc-test-feedback" class="tc-test-feedback" role="status" aria-live="polite" hidden></p>
         <a id="tc-test-manual" class="tc-test-manual" hidden download="This_Cycle_Free_Test.pdf">Download your PDF manually ↓</a>
       </form>
@@ -168,6 +168,7 @@
         feedback.hidden = true;
         try {
           var values = new FormData(form);
+          values.set('marketing_opt_in',form.elements.marketing_opt_in.checked ? 'yes' : 'no');
           var response = await fetch(form.action, {
             method: 'POST', body: values, headers: { 'Accept': 'application/json' }
           });
@@ -183,7 +184,7 @@
           unlocked = true;
           feedback.hidden = false;
           feedback.className = 'tc-test-feedback success';
-          feedback.textContent = 'You’re in! Your download is ready.';
+          feedback.textContent = 'Your download is ready.';
           manualLink.href = pdfUrl;
           manualLink.hidden = false;
           submitButton.textContent = 'DOWNLOAD READY ✓';
@@ -195,7 +196,7 @@
           feedback.className = 'tc-test-feedback error';
           feedback.textContent = error && error.message ? error.message : 'Unable to submit right now. Please try again.';
           submitButton.disabled = false;
-          submitButton.textContent = 'GET MY FREE PAGES ↓';
+          submitButton.textContent = 'DOWNLOAD 3 FREE PAGES ↓';
         }
       });
     })();
